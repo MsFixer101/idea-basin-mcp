@@ -1,0 +1,18 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      ideaBasinUrl:
+        type: string
+        description: "URL of your running Idea Basin server"
+        default: "http://localhost:3500"
+  commandFunction:
+    |-
+    (config) => ({
+      command: "node",
+      args: ["build/index.js"],
+      env: {
+        IDEA_BASIN_URL: config.ideaBasinUrl || "http://localhost:3500"
+      }
+    })
